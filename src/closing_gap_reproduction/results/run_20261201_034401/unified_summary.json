@@ -1,0 +1,244 @@
+{
+  "overall_status": "completed",
+  "experiments": {
+    "ecg200_algo4_t1": {
+      "experiment": "ECG200_Algo4_W1_subspace_enumeration",
+      "t": 1,
+      "k": 10,
+      "points": 96,
+      "solver": "dpdlp",
+      "data_dir": "data/ecg200",
+      "core_sha256": "b62e6b512b557a537fd8759e91cc03b5d2fafad37c4a9a6b3e0d1fddc74564d4",
+      "status": "completed",
+      "total_runtime_seconds": 109.02220774814487,
+      "classes": {
+        "normal": {
+          "class_name": "normal",
+          "label": 1,
+          "samples": 10,
+          "k": 10,
+          "t": 1,
+          "solver": "dpdlp",
+          "candidate_count": 5000,
+          "used_T": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "lp_variables": 4805000,
+          "lp_constraints": 50961,
+          "objective": 0.16988433873485284,
+          "runtime_seconds": 51.8225359916687,
+          "wall_seconds": 52.07110809907317,
+          "support_size": 5000,
+          "active_support_size": 3443,
+          "mass_sum": 0.9999999198030596,
+          "status": "completed"
+        },
+        "abnormal": {
+          "class_name": "abnormal",
+          "label": -1,
+          "samples": 10,
+          "k": 10,
+          "t": 1,
+          "solver": "dpdlp",
+          "candidate_count": 5000,
+          "used_T": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "lp_variables": 4805000,
+          "lp_constraints": 50961,
+          "objective": 0.21339284487360982,
+          "runtime_seconds": 55.25649356842041,
+          "wall_seconds": 55.5406199246645,
+          "support_size": 5000,
+          "active_support_size": 3352,
+          "mass_sum": 0.9999993292960754,
+          "status": "completed"
+        }
+      }
+    },
+    "ecg200_algo4_t2": {
+      "experiment": "ECG200_Algo4_W1_subspace_enumeration",
+      "t": 2,
+      "k": 10,
+      "points": 96,
+      "solver": "dpdlp",
+      "data_dir": "data/ecg200",
+      "core_sha256": "b62e6b512b557a537fd8759e91cc03b5d2fafad37c4a9a6b3e0d1fddc74564d4",
+      "status": "completed",
+      "total_runtime_seconds": 19.233859963715076,
+      "classes": {
+        "normal": {
+          "class_name": "normal",
+          "label": 1,
+          "samples": 10,
+          "k": 10,
+          "t": 2,
+          "solver": "dpdlp",
+          "candidate_count": 960,
+          "used_T": [
+            [
+              0,
+              1
+            ]
+          ],
+          "lp_variables": 922560,
+          "lp_constraints": 10561,
+          "objective": 0.16843573168437492,
+          "runtime_seconds": 8.598317623138428,
+          "wall_seconds": 8.610319785773754,
+          "support_size": 960,
+          "active_support_size": 697,
+          "mass_sum": 1.000000133904578,
+          "status": "completed"
+        },
+        "abnormal": {
+          "class_name": "abnormal",
+          "label": -1,
+          "samples": 10,
+          "k": 10,
+          "t": 2,
+          "solver": "dpdlp",
+          "candidate_count": 960,
+          "used_T": [
+            [
+              0,
+              1
+            ]
+          ],
+          "lp_variables": 922560,
+          "lp_constraints": 10561,
+          "objective": 0.2126836918007317,
+          "runtime_seconds": 10.552311182022095,
+          "wall_seconds": 10.563315272331238,
+          "support_size": 960,
+          "active_support_size": 773,
+          "mass_sum": 0.9999998317509362,
+          "status": "completed"
+        }
+      }
+    },
+    "ecg200_bnb_p1": {
+      "experiment": "ECG200_BnB_W1",
+      "k": 10,
+      "points": 96,
+      "p": 1,
+      "solver": "dpdlp",
+      "data_dir": "data/ecg200",
+      "core_sha256": "3996b0ec0dbc0196b9b029b1d8564202ed67a1bf57fad27be11f775b41f38b91",
+      "status": "completed",
+      "total_runtime_seconds": 603.067093539983,
+      "classes": {
+        "normal": {
+          "class_name": "normal",
+          "label": 1,
+          "samples": 10,
+          "k": 10,
+          "p": 1,
+          "solver": "dpdlp",
+          "algorithm": "BnB_W1_subspace",
+          "objective": 0.20360570302852993,
+          "lower_bound": 0.07754936891921753,
+          "gap": 0.12605633410931238,
+          "runtime_seconds": 302.2182480841875,
+          "wall_seconds": 302.23607840016484,
+          "iterations": 76,
+          "support_size": 56,
+          "active_support_size": 52,
+          "mass_sum": 1.00000151652,
+          "status": "completed"
+        },
+        "abnormal": {
+          "class_name": "abnormal",
+          "label": -1,
+          "samples": 10,
+          "k": 10,
+          "p": 1,
+          "solver": "dpdlp",
+          "algorithm": "BnB_W1_subspace",
+          "objective": 0.24444562925869,
+          "lower_bound": 0.10768779059911326,
+          "gap": 0.13675783865957675,
+          "runtime_seconds": 300.7253715954721,
+          "wall_seconds": 300.7293022274971,
+          "iterations": 74,
+          "support_size": 52,
+          "active_support_size": 50,
+          "mass_sum": 0.9999997331421919,
+          "status": "completed"
+        }
+      }
+    },
+    "finance_bnb_p2": {
+      "experiment": "Finance_BnB_d3_p2",
+      "input": "/data/home/scxm433/fyp-barycenter-implementation/data/finance/market_data.csv",
+      "algorithm": "wb_bnb",
+      "method": "bnb",
+      "p": 2,
+      "k": 10,
+      "n_windows": 10,
+      "points_per_window": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "feature_dim": 3,
+      "features": [
+        "return",
+        "normalized_volume",
+        "volatility"
+      ],
+      "scaler_mean": [
+        0.0006698602969466279,
+        1.0009278524077259,
+        0.016331451563099873
+      ],
+      "scaler_std": [
+        0.0167438722186417,
+        0.37813711487915297,
+        0.008038922177899479
+      ],
+      "rows": 502,
+      "solver": "dpdlp",
+      "core_sha256": "3996b0ec0dbc0196b9b029b1d8564202ed67a1bf57fad27be11f775b41f38b91",
+      "classes": [
+        {
+          "method": "bnb",
+          "p": 2,
+          "k": 10,
+          "n_windows": 10,
+          "status": "completed",
+          "objective": 1.2375681660475017,
+          "lower_bound": 0.46572297083721353,
+          "gap": 0.7718451952102883,
+          "runtime_seconds": 300.0192380063236,
+          "wall_seconds": 300.1417129859328,
+          "iterations": 84,
+          "support_size": 35,
+          "active_support_size": 25,
+          "mass_sum": 0.99999986977
+        }
+      ],
+      "status": "completed",
+      "runtime_seconds": 300.1417129859328
+    }
+  },
+  "output_root": "results/run_20261201_034401",
+  "solver": "dpdlp"
+}

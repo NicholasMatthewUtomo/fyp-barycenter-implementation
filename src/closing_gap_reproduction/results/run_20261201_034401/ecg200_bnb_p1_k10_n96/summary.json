@@ -1,0 +1,51 @@
+{
+  "experiment": "ECG200_BnB_W1",
+  "k": 10,
+  "points": 96,
+  "p": 1,
+  "solver": "dpdlp",
+  "data_dir": "data/ecg200",
+  "core_sha256": "3996b0ec0dbc0196b9b029b1d8564202ed67a1bf57fad27be11f775b41f38b91",
+  "status": "completed",
+  "total_runtime_seconds": 603.067093539983,
+  "classes": {
+    "normal": {
+      "class_name": "normal",
+      "label": 1,
+      "samples": 10,
+      "k": 10,
+      "p": 1,
+      "solver": "dpdlp",
+      "algorithm": "BnB_W1_subspace",
+      "objective": 0.20360570302852993,
+      "lower_bound": 0.07754936891921753,
+      "gap": 0.12605633410931238,
+      "runtime_seconds": 302.2182480841875,
+      "wall_seconds": 302.23607840016484,
+      "iterations": 76,
+      "support_size": 56,
+      "active_support_size": 52,
+      "mass_sum": 1.00000151652,
+      "status": "completed"
+    },
+    "abnormal": {
+      "class_name": "abnormal",
+      "label": -1,
+      "samples": 10,
+      "k": 10,
+      "p": 1,
+      "solver": "dpdlp",
+      "algorithm": "BnB_W1_subspace",
+      "objective": 0.24444562925869,
+      "lower_bound": 0.10768779059911326,
+      "gap": 0.13675783865957675,
+      "runtime_seconds": 300.7253715954721,
+      "wall_seconds": 300.7293022274971,
+      "iterations": 74,
+      "support_size": 52,
+      "active_support_size": 50,
+      "mass_sum": 0.9999997331421919,
+      "status": "completed"
+    }
+  }
+}

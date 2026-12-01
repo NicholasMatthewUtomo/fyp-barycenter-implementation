@@ -1,0 +1,61 @@
+{
+  "experiment": "ECG200_Algo4_W1_subspace_enumeration",
+  "t": 2,
+  "k": 10,
+  "points": 96,
+  "solver": "dpdlp",
+  "data_dir": "data/ecg200",
+  "core_sha256": "b62e6b512b557a537fd8759e91cc03b5d2fafad37c4a9a6b3e0d1fddc74564d4",
+  "status": "completed",
+  "total_runtime_seconds": 19.233859963715076,
+  "classes": {
+    "normal": {
+      "class_name": "normal",
+      "label": 1,
+      "samples": 10,
+      "k": 10,
+      "t": 2,
+      "solver": "dpdlp",
+      "candidate_count": 960,
+      "used_T": [
+        [
+          0,
+          1
+        ]
+      ],
+      "lp_variables": 922560,
+      "lp_constraints": 10561,
+      "objective": 0.16843573168437492,
+      "runtime_seconds": 8.598317623138428,
+      "wall_seconds": 8.610319785773754,
+      "support_size": 960,
+      "active_support_size": 697,
+      "mass_sum": 1.000000133904578,
+      "status": "completed"
+    },
+    "abnormal": {
+      "class_name": "abnormal",
+      "label": -1,
+      "samples": 10,
+      "k": 10,
+      "t": 2,
+      "solver": "dpdlp",
+      "candidate_count": 960,
+      "used_T": [
+        [
+          0,
+          1
+        ]
+      ],
+      "lp_variables": 922560,
+      "lp_constraints": 10561,
+      "objective": 0.2126836918007317,
+      "runtime_seconds": 10.552311182022095,
+      "wall_seconds": 10.563315272331238,
+      "support_size": 960,
+      "active_support_size": 773,
+      "mass_sum": 0.9999998317509362,
+      "status": "completed"
+    }
+  }
+}

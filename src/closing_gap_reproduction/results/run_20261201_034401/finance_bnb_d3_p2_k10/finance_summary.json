@@ -1,0 +1,60 @@
+{
+  "experiment": "Finance_BnB_d3_p2",
+  "input": "/data/home/scxm433/fyp-barycenter-implementation/data/finance/market_data.csv",
+  "algorithm": "wb_bnb",
+  "method": "bnb",
+  "p": 2,
+  "k": 10,
+  "n_windows": 10,
+  "points_per_window": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "feature_dim": 3,
+  "features": [
+    "return",
+    "normalized_volume",
+    "volatility"
+  ],
+  "scaler_mean": [
+    0.0006698602969466279,
+    1.0009278524077259,
+    0.016331451563099873
+  ],
+  "scaler_std": [
+    0.0167438722186417,
+    0.37813711487915297,
+    0.008038922177899479
+  ],
+  "rows": 502,
+  "solver": "dpdlp",
+  "core_sha256": "3996b0ec0dbc0196b9b029b1d8564202ed67a1bf57fad27be11f775b41f38b91",
+  "classes": [
+    {
+      "method": "bnb",
+      "p": 2,
+      "k": 10,
+      "n_windows": 10,
+      "status": "completed",
+      "objective": 1.2375681660475017,
+      "lower_bound": 0.46572297083721353,
+      "gap": 0.7718451952102883,
+      "runtime_seconds": 300.0192380063236,
+      "wall_seconds": 300.1417129859328,
+      "iterations": 84,
+      "support_size": 35,
+      "active_support_size": 25,
+      "mass_sum": 0.99999986977
+    }
+  ],
+  "status": "completed",
+  "runtime_seconds": 300.1417129859328
+}

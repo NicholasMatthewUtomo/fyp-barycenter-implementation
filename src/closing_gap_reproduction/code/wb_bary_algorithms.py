@@ -836,13 +836,10 @@ def _write_barycenter_mps(C_list: List[np.ndarray], measures: Sequence[Measure],
 
 def _parse_dpdlp_solution(sol_path: Path, s: int, n_list: List[int],
                           k: int) -> Tuple[np.ndarray, List[np.ndarray], float]:
-    """Parse D-PDLP solution output.
-
-    Expected format: one "variable_name value" per line (free format).
-    If D-PDLP uses a different output format, adjust this parser accordingly.
-    """
-    solution: dict[str, float] = {}
-    objective: float | None = None
+    """Parse D-PDLP (cupdlpx-dist) primal solution output (one float per line in MPS column order)."""
+    vals: List[float] = []
+    solution: Dict[str, float] = {}
+    objective = None
 
     with open(sol_path, "r", encoding="utf-8") as f:
         for line in f:
@@ -850,7 +847,12 @@ def _parse_dpdlp_solution(sol_path: Path, s: int, n_list: List[int],
             if not line or line.startswith("#"):
                 continue
             parts = line.split()
-            if len(parts) >= 2:
+            if len(parts) == 1:
+                try:
+                    vals.append(float(parts[0]))
+                except ValueError:
+                    continue
+            elif len(parts) >= 2:
                 try:
                     var_name = parts[0]
                     var_value = float(parts[1])
@@ -861,28 +863,30 @@ def _parse_dpdlp_solution(sol_path: Path, s: int, n_list: List[int],
                 except ValueError:
                     continue
 
-    # Extract z values
-    z = np.zeros(s, dtype=np.float64)
-    for l in range(s):
-        z[l] = solution.get(f"z_{l}", 0.0)
-
-    # Extract y values
-    y_list: List[np.ndarray] = []
-    for i in range(k):
-        Yi = np.zeros((s, n_list[i]), dtype=np.float64)
+    expected_cols = s + sum(s * ni for ni in n_list)
+    if len(vals) >= expected_cols and not solution:
+        z = np.array(vals[:s], dtype=np.float64)
+        idx = s
+        y_list: List[np.ndarray] = []
+        for i in range(k):
+            ni = n_list[i]
+            block = vals[idx : idx + s * ni]
+            Yi = np.array(block, dtype=np.float64).reshape((s, ni))
+            y_list.append(Yi)
+            idx += s * ni
+    else:
+        z = np.zeros(s, dtype=np.float64)
         for l in range(s):
-            for j in range(n_list[i]):
-                Yi[l, j] = solution.get(f"y_{i}_{l}_{j}", 0.0)
-        y_list.append(Yi)
+            z[l] = solution.get(f"z_{l}", 0.0)
+        y_list = []
+        for i in range(k):
+            Yi = np.zeros((s, n_list[i]), dtype=np.float64)
+            for l in range(s):
+                for j in range(n_list[i]):
+                    Yi[l, j] = solution.get(f"y_{i}_{l}_{j}", 0.0)
+            y_list.append(Yi)
 
-    # If objective not in solution file, recompute from primal
-    if objective is None:
-        total = 0.0
-        for i, (Ci, Yi) in enumerate(zip(C_list, y_list)):
-            total += float(np.sum(Ci * Yi)) / k
-        objective = total
-
-    return z, y_list, objective
+    return z, y_list, 0.0 if objective is None else objective
 
 
 def solve_barycenter_lp_dpdlp(
@@ -890,30 +894,11 @@ def solve_barycenter_lp_dpdlp(
     measures: Sequence[Measure],
     params: Optional[Dict[str, Union[int, float, str]]] = None,
 ) -> Tuple[np.ndarray, List[np.ndarray], float, dict]:
-    """Solve the fixed-support barycenter LP using D-PDLP (GPU-accelerated PDLP).
-
-    Writes the LP to MPS format, invokes the D-PDLP binary as a subprocess,
-    and parses the solution back into z, y_list, objective.
-
-    Args:
-        C_list: list of cost matrices C_i of shape (s, n_i)
-        measures: sequence of Measure objects with attributes .X and .w
-        params: optional dict with keys:
-            - "dpdlp_binary": path to D-PDLP executable (default: "dpdlp")
-            - "dpdlp_work_dir": directory for temp MPS/solution files
-            - "time_limit": solver time limit in seconds (default: 300)
-            - "dpdlp_args": extra CLI args passed to D-PDLP
-
-    Returns:
-        z: (s,) barycenter weights
-        y_list: list of (s, n_i) transport plans
-        objective: final objective value
-        solver_info: dict with solver name and binary path
-    """
+    """Solve the fixed-support barycenter LP using cupdlpx-dist (GPU-accelerated PDLP)."""
     if params is None:
         params = {}
 
-    dpdlp_binary = str(params.get("dpdlp_binary", "dpdlp"))
+    dpdlp_binary = str(params.get("dpdlp_binary", "cupdlpx-dist"))
     time_limit = float(params.get("time_limit", 300.0))
     work_dir = Path(params.get("dpdlp_work_dir", tempfile.gettempdir()))
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -925,18 +910,19 @@ def solve_barycenter_lp_dpdlp(
     for Ci, m in zip(C_list, measures):
         assert Ci.shape == (s, m.X.shape[0])
 
-    mps_path = work_dir / f"barycenter_dpdlp_{os.getpid()}.mps"
-    sol_path = work_dir / f"barycenter_dpdlp_{os.getpid()}.sol"
+    stem = f"barycenter_dpdlp_{os.getpid()}"
+    mps_path = work_dir / f"{stem}.mps"
+    sol_path = work_dir / f"{stem}_primal_solution.txt"
+    dual_path = work_dir / f"{stem}_dual_solution.txt"
+    summary_path = work_dir / f"{stem}_summary.txt"
 
     try:
         _write_barycenter_mps(C_list, measures, mps_path)
 
-        # Build D-PDLP command line
-        cmd = [dpdlp_binary, str(mps_path), str(sol_path)]
+        cmd = [dpdlp_binary, "--no_presolve", "--time_limit", str(time_limit)]
         if isinstance(extra_args, (list, tuple)):
             cmd.extend(str(a) for a in extra_args)
-        # Common time-limit flag; adjust if D-PDLP uses a different flag
-        cmd.extend(["--time-limit", str(time_limit)])
+        cmd.extend([str(mps_path), str(work_dir)])
 
         result = subprocess.run(
             cmd, capture_output=True, text=True,
@@ -948,17 +934,17 @@ def solve_barycenter_lp_dpdlp(
                 f"D-PDLP failed (exit {result.returncode}): {result.stderr}"
             )
 
-        z, y_list, objective = _parse_dpdlp_solution(sol_path, s, n_list, k)
+        z, y_list, _ = _parse_dpdlp_solution(sol_path, s, n_list, k)
+        objective = float(sum(np.sum(Ci * Yi) for Ci, Yi in zip(C_list, y_list)) / k)
 
-        return z, y_list, float(objective), {
+        return z, y_list, objective, {
             "solver": "D-PDLP",
             "binary": dpdlp_binary,
         }
-
     finally:
-        for p in [mps_path, sol_path]:
+        for fp in [mps_path, sol_path, dual_path, summary_path]:
             try:
-                p.unlink()
+                fp.unlink()
             except FileNotFoundError:
                 pass
 
@@ -1270,7 +1256,7 @@ def algo1_W2_subset_sampling(measures: Sequence[Measure], t: int, prefer_solver:
     print("cost_time",time.time()-t0)
     z, y_list, obj, model = solve_barycenter_lp(C_list, measures, prefer=prefer_solver, params=params)
     return dict(algorithm="Algo1_W2_subset_sampling", z=z, S=S_T, T=T, objective=obj,
-                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy"}[prefer_solver])
+                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy", "dpdlp": "D-PDLP"}[prefer_solver])
 
 def algo2_W2_subset_enumeration(measures: Sequence[Measure], t: int, prefer_solver: str = "gurobi",
                                 params: Optional[Dict[str,Union[int,float]]] = None,
@@ -1284,7 +1270,7 @@ def algo2_W2_subset_enumeration(measures: Sequence[Measure], t: int, prefer_solv
     print("cost_time",time.time()-t0)
     z, y_list, obj, model = solve_barycenter_lp(C_list, measures, prefer=prefer_solver, params=params)
     return dict(algorithm="Algo2_W2_subset_enumeration", z=z, S=S_t, used_T=used_T, objective=obj,
-                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy"}[prefer_solver])
+                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy", "dpdlp": "D-PDLP"}[prefer_solver])
     
 def algo2_W2_subset_enumeration_cg(measures: Sequence[Measure], t: int, prefer_solver: str = "gurobi",
                                 params: Optional[Dict[str,Union[int,float]]] = None,
@@ -1324,7 +1310,7 @@ def algo3_W1_subspace_sampling(measures: Sequence[Measure], t: int, prefer_solve
     print("cost_time",time.time()-t0)
     z, y_list, obj, model = solve_barycenter_lp(C_list, measures, prefer=prefer_solver, params=params)
     return dict(algorithm="Algo3_W1_subspace_sampling", z=z, S=S_T, T=T, objective=obj,
-                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy"}[prefer_solver])
+                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy", "dpdlp": "D-PDLP"}[prefer_solver])
 
 def algo4_W1_subspace_enumeration(measures: Sequence[Measure], t: int, prefer_solver: str = "gurobi",
                                   params: Optional[Dict[str,Union[int,float]]] = None,
@@ -1338,7 +1324,7 @@ def algo4_W1_subspace_enumeration(measures: Sequence[Measure], t: int, prefer_so
     print("cost_time",time.time()-t0)
     z, y_list, obj, model = solve_barycenter_lp(C_list, measures, prefer=prefer_solver, params=params)
     return dict(algorithm="Algo4_W1_subspace_enumeration", z=z, S=S_t, used_T=used_T, objective=obj,
-                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy"}[prefer_solver])
+                runtime=time.time()-t0, solver={"gurobi": "Gurobi", "mosek": "MOSEK", "scipy": "SciPy", "dpdlp": "D-PDLP"}[prefer_solver])
 
 def two_stage_t1_then_local_t2(
     measures,
