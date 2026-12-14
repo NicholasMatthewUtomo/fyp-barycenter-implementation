@@ -1,0 +1,162 @@
+{
+  "experiment": "ECG200",
+  "algorithm": "algo4_W1_subspace_enumeration",
+  "t": 1,
+  "solver": "mosek",
+  "solver_parameters": null,
+  "algorithm_parameters": {
+    "max_T": null,
+    "seed": null,
+    "max_blocks_per_T": null
+  },
+  "dataset_samples": 200,
+  "dataset_partitions": {
+    "train": 100,
+    "test": 100
+  },
+  "samples": 10,
+  "partitions": {
+    "train": 5,
+    "test": 5
+  },
+  "k_per_class": 10,
+  "selection": "first k in alternating train/test order, train first",
+  "coordinates": [
+    "normalized time j/95",
+    "unchanged ECG amplitude"
+  ],
+  "original_points_per_heartbeat": 96,
+  "support_points_per_measure": 48,
+  "retained_time_indices": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95
+  ],
+  "downsampled": true,
+  "atom_weight": 0.020833333333333332,
+  "marginal_weights": "equal 1/k within each class",
+  "cost": "existing W1 implementation: L1 distance in (time, amplitude)",
+  "core_sha256": "7569b85efeba5b220127a05871e454a1d2b4ff454bc3f08714ece312d1ff8cac",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "aeon": "1.6.0",
+    "mosek": "11.2.6"
+  },
+  "classes": {
+    "normal": {
+      "class_name": "normal",
+      "label": 1,
+      "samples": 10,
+      "k": 10,
+      "available_samples": 133,
+      "partition_counts": {
+        "train": 5,
+        "test": 5
+      },
+      "combined_indices": [
+        1,
+        100,
+        4,
+        101,
+        5,
+        102,
+        8,
+        103,
+        9,
+        105
+      ],
+      "split_indices": [
+        1,
+        0,
+        4,
+        1,
+        5,
+        2,
+        8,
+        3,
+        9,
+        5
+      ],
+      "splits": [
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test"
+      ],
+      "support_points_per_measure": 48,
+      "dimension": 2,
+      "t": 1,
+      "solver": "mosek",
+      "used_T": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "candidate_count": 23040,
+      "lp_variables": 11082240,
+      "lp_constraints": 230881,
+      "cost_arrays_GiB": 0.0823974609375,
+      "status": "running",
+      "objective": null,
+      "runtime_seconds": null
+    }
+  },
+  "status": "running"
+}

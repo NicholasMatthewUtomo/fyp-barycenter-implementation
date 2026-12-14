@@ -1,0 +1,71 @@
+{
+  "class_name": "abnormal",
+  "label": -1,
+  "samples": 10,
+  "k": 10,
+  "available_samples": 67,
+  "partition_counts": {
+    "train": 5,
+    "test": 5
+  },
+  "combined_indices": [
+    0,
+    104,
+    2,
+    109,
+    3,
+    110,
+    6,
+    112,
+    7,
+    113
+  ],
+  "split_indices": [
+    0,
+    4,
+    2,
+    9,
+    3,
+    10,
+    6,
+    12,
+    7,
+    13
+  ],
+  "splits": [
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test"
+  ],
+  "support_points_per_measure": 10,
+  "dimension": 2,
+  "t": 1,
+  "solver": "mosek",
+  "used_T": [
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "candidate_count": 1000,
+  "lp_variables": 101000,
+  "lp_constraints": 10101,
+  "cost_arrays_GiB": 0.0007450580596923828,
+  "status": "completed",
+  "objective": 0.2492915469907502,
+  "runtime_seconds": 7.702157735824585,
+  "wall_seconds": 7.701995600000373,
+  "mass_sum": 1.0000000139706557,
+  "minimum_mass": -6.035298787749245e-09,
+  "support_size": 1000,
+  "active_support_size": 25
+}

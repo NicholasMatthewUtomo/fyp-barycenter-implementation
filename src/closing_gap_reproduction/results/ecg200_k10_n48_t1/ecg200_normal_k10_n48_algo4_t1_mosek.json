@@ -1,0 +1,66 @@
+{
+  "class_name": "normal",
+  "label": 1,
+  "samples": 10,
+  "k": 10,
+  "available_samples": 133,
+  "partition_counts": {
+    "train": 5,
+    "test": 5
+  },
+  "combined_indices": [
+    1,
+    100,
+    4,
+    101,
+    5,
+    102,
+    8,
+    103,
+    9,
+    105
+  ],
+  "split_indices": [
+    1,
+    0,
+    4,
+    1,
+    5,
+    2,
+    8,
+    3,
+    9,
+    5
+  ],
+  "splits": [
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test"
+  ],
+  "support_points_per_measure": 48,
+  "dimension": 2,
+  "t": 1,
+  "solver": "mosek",
+  "used_T": [
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "candidate_count": 23040,
+  "lp_variables": 11082240,
+  "lp_constraints": 230881,
+  "cost_arrays_GiB": 0.0823974609375,
+  "status": "running",
+  "objective": null,
+  "runtime_seconds": null
+}

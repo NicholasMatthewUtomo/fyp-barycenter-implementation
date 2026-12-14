@@ -1,0 +1,200 @@
+{
+  "experiment": "ECG200",
+  "algorithm": "algo4_W1_subspace_enumeration",
+  "t": 1,
+  "solver": "mosek",
+  "solver_parameters": null,
+  "algorithm_parameters": {
+    "max_T": null,
+    "seed": null,
+    "max_blocks_per_T": null
+  },
+  "dataset_samples": 200,
+  "dataset_partitions": {
+    "train": 100,
+    "test": 100
+  },
+  "samples": 20,
+  "partitions": {
+    "train": 10,
+    "test": 10
+  },
+  "k_per_class": 10,
+  "selection": "first k in alternating train/test order, train first",
+  "coordinates": [
+    "normalized time j/95",
+    "unchanged ECG amplitude"
+  ],
+  "original_points_per_heartbeat": 96,
+  "support_points_per_measure": 10,
+  "retained_time_indices": [
+    0,
+    11,
+    21,
+    32,
+    42,
+    53,
+    63,
+    74,
+    84,
+    95
+  ],
+  "downsampled": true,
+  "atom_weight": 0.1,
+  "marginal_weights": "equal 1/k within each class",
+  "cost": "existing W1 implementation: L1 distance in (time, amplitude)",
+  "core_sha256": "7569b85efeba5b220127a05871e454a1d2b4ff454bc3f08714ece312d1ff8cac",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2",
+    "aeon": "1.6.0",
+    "mosek": "11.2.6"
+  },
+  "classes": {
+    "normal": {
+      "class_name": "normal",
+      "label": 1,
+      "samples": 10,
+      "k": 10,
+      "available_samples": 133,
+      "partition_counts": {
+        "train": 5,
+        "test": 5
+      },
+      "combined_indices": [
+        1,
+        100,
+        4,
+        101,
+        5,
+        102,
+        8,
+        103,
+        9,
+        105
+      ],
+      "split_indices": [
+        1,
+        0,
+        4,
+        1,
+        5,
+        2,
+        8,
+        3,
+        9,
+        5
+      ],
+      "splits": [
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test"
+      ],
+      "support_points_per_measure": 10,
+      "dimension": 2,
+      "t": 1,
+      "solver": "mosek",
+      "used_T": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "candidate_count": 1000,
+      "lp_variables": 101000,
+      "lp_constraints": 10101,
+      "cost_arrays_GiB": 0.0007450580596923828,
+      "status": "completed",
+      "objective": 0.21731226854238173,
+      "runtime_seconds": 10.217520475387573,
+      "wall_seconds": 10.218029199997545,
+      "mass_sum": 1.0000000043249346,
+      "minimum_mass": -6.462792757030749e-09,
+      "support_size": 1000,
+      "active_support_size": 27
+    },
+    "abnormal": {
+      "class_name": "abnormal",
+      "label": -1,
+      "samples": 10,
+      "k": 10,
+      "available_samples": 67,
+      "partition_counts": {
+        "train": 5,
+        "test": 5
+      },
+      "combined_indices": [
+        0,
+        104,
+        2,
+        109,
+        3,
+        110,
+        6,
+        112,
+        7,
+        113
+      ],
+      "split_indices": [
+        0,
+        4,
+        2,
+        9,
+        3,
+        10,
+        6,
+        12,
+        7,
+        13
+      ],
+      "splits": [
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test",
+        "train",
+        "test"
+      ],
+      "support_points_per_measure": 10,
+      "dimension": 2,
+      "t": 1,
+      "solver": "mosek",
+      "used_T": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "candidate_count": 1000,
+      "lp_variables": 101000,
+      "lp_constraints": 10101,
+      "cost_arrays_GiB": 0.0007450580596923828,
+      "status": "completed",
+      "objective": 0.2492915469907502,
+      "runtime_seconds": 7.702157735824585,
+      "wall_seconds": 7.701995600000373,
+      "mass_sum": 1.0000000139706557,
+      "minimum_mass": -6.035298787749245e-09,
+      "support_size": 1000,
+      "active_support_size": 25
+    }
+  },
+  "status": "completed"
+}

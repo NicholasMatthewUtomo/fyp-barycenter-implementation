@@ -1,0 +1,70 @@
+{
+  "class_name": "abnormal",
+  "label": -1,
+  "samples": 10,
+  "k": 10,
+  "available_samples": 67,
+  "partition_counts": {
+    "train": 5,
+    "test": 5
+  },
+  "combined_indices": [
+    0,
+    104,
+    2,
+    109,
+    3,
+    110,
+    6,
+    112,
+    7,
+    113
+  ],
+  "split_indices": [
+    0,
+    4,
+    2,
+    9,
+    3,
+    10,
+    6,
+    12,
+    7,
+    13
+  ],
+  "splits": [
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test",
+    "train",
+    "test"
+  ],
+  "support_points_per_measure": 96,
+  "dimension": 2,
+  "t": 1,
+  "solver": "mosek",
+  "used_T": [
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "candidate_count": 91968,
+  "lp_variables": 88381248,
+  "lp_constraints": 920641,
+  "cost_arrays_GiB": 0.657806396484375,
+  "status": "failed",
+  "objective": null,
+  "runtime_seconds": null,
+  "wall_seconds": 76.95198700000765,
+  "error_type": "Error",
+  "error": "rescode.err_space(1051): ",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Nicholas\\Documents\\University\\Academic\\Research\\fyp\\fyp-barycenter-implementation\\src\\closing_gap_reproduction\\scripts\\run_ecg200.py\", line 212, in main\n    result = wb.algo4_W1_subspace_enumeration(measures, t=args.t, prefer_solver=\"mosek\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Nicholas\\Documents\\University\\Academic\\Research\\fyp\\fyp-barycenter-implementation\\src\\closing_gap_reproduction\\code\\wb_bary_algorithms.py\", line 1126, in algo4_W1_subspace_enumeration\n    z, y_list, obj, model = solve_barycenter_lp(C_list, measures, prefer=prefer_solver, params=params)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Nicholas\\Documents\\University\\Academic\\Research\\fyp\\fyp-barycenter-implementation\\src\\closing_gap_reproduction\\code\\wb_bary_algorithms.py\", line 761, in solve_barycenter_lp\n    if _HAS_MOSEK: return solve_barycenter_lp_mosek(C_list, measures, params)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Nicholas\\Documents\\University\\Academic\\Research\\fyp\\fyp-barycenter-implementation\\src\\closing_gap_reproduction\\code\\wb_bary_algorithms.py\", line 738, in solve_barycenter_lp_mosek\n    task.optimize()\n  File \"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\mosek\\__init__.py\", line 11416, in optimize\n    return self.__optimizetrm__1(*args,**kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Nicholas\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\mosek\\__init__.py\", line 11405, in __optimizetrm__1\n    raise Error(rescode(_res_optimizetrm),_msg_optimizetrm)\nmosek.Error: rescode.err_space(1051): \n"
+}

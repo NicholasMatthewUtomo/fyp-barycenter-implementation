@@ -1,0 +1,59 @@
+{
+  "experiment": "Finance",
+  "input": "..\\..\\..\\data\\finance\\market_data.csv",
+  "algorithm": "wb_bnb",
+  "method": "bnb",
+  "p": 2,
+  "k": 10,
+  "n_windows": 10,
+  "points_per_window": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50
+  ],
+  "feature_dim": 3,
+  "features": [
+    "return",
+    "normalized_volume",
+    "volatility"
+  ],
+  "scaler_mean": [
+    0.0006698602969466279,
+    1.0009278524077259,
+    0.016331451563099873
+  ],
+  "scaler_std": [
+    0.0167438722186417,
+    0.37813711487915297,
+    0.008038922177899479
+  ],
+  "rows": 502,
+  "classes": [
+    {
+      "method": "bnb",
+      "p": 2,
+      "k": 10,
+      "n_windows": 10,
+      "status": "completed",
+      "objective": 1.0842569975387675,
+      "lower_bound": 1.0727297996482092,
+      "gap": 0.011527197890558227,
+      "runtime_seconds": 300.0689880999853,
+      "wall_seconds": 300.06901980002294,
+      "iterations": 977,
+      "support_size": 50,
+      "active_support_size": 50,
+      "mass_sum": 0.9999999999999997
+    }
+  ],
+  "core_sha256": "7569b85efeba5b220127a05871e454a1d2b4ff454bc3f08714ece312d1ff8cac",
+  "status": "completed",
+  "runtime_seconds": 300.06901980002294
+}
